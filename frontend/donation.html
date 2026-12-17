@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMIFY - Donate a Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">TIM <span>IFY</span></div>
+        <ul class="list-nav">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="book-list.html">BOOK LISTINGS</a></li>
+            <li><a href="donation.html">DONATION</a></li>
+            <li><a href="#">MESSAGE</a></li>
+            <li><a href="sign-in.html">SIGN IN</a></li>
+            <li><a href="sign-up.html">SIGN UP</a></li>
+            
+        </ul>
+    </nav>
+
+    <header>
+        <h2 class="h2-donation">Donate a Book</h2>
+        <p class="p-donation">Share the knowledge by donating a book.</p>
+        
+        <form id="donation-form">
+            <div class="donate">
+                <label for="book-name">Book Name:</label>
+                <input type="text" id="book-name" name="name" required>
+
+                <label for="book-author">Author:</label>
+                <input type="text" id="book-author" name="author" required>
+
+                <label for="book-category">Category:</label>
+                <input type="text" id="book-category" name="category" required>
+
+                <label for="book-publishDate">Publish Date:</label>
+                <input type="date" id="book-publishDate" name="publishDate" required>
+
+                <button type="submit">Donate Book</button>
+            </div>
+        </form>
+
+        <div id="message"></div> <!-- For success or error messages -->
+    </header>
+
+    <footer>
+        <p>&copy; 2025 Timify. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('donation-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('book-name').value;
+            const author = document.getElementById('book-author').value;
+            const category = document.getElementById('book-category').value;
+            const publishDate = document.getElementById('book-publishDate').value;
+            const messageDiv = document.getElementById('message');
+
+            try {
+                const response = await fetch('http://localhost:3006/donate-book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, author, category, publishDate })
+                });
+
+                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+
+                const data = await response.json();
+                messageDiv.style.color = "green";
+                messageDiv.innerText = data.message || "Book donation successful!";
+            } catch (error) {
+                console.error('Error:', error);
+                messageDiv.style.color = "red";
+                messageDiv.innerText = "Failed to donate the book. Please try again.";
+            }
+        });
+    </script>
+</body>
+</html>

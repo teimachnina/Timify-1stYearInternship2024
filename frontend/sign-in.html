@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMIFY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">TIM <span>IFY</span></div>
+        <ul class="list-nav">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="book-list.html">BOOK LISTINGS</a></li>
+            <li><a href="donation.html">DONATION</a></li>
+            <li><a href="#">MESSAGE</a></li>
+            <li><a href="sign-in.html">SIGN IN</a></li>
+            <li><a href="sign-up.html">SIGN UP</a></li>
+           
+        </ul>
+    </nav>
+    <header>
+           
+        <form id="signInForm" autocomplete="on"  method="POST">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your email">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+            <button type="submit">Sign In</button>
+            <div id="message"></div> <!-- For displaying success or error messages -->
+        </form>
+
+
+
+
+    </header>
+    <footer>
+        <p>&copy; 2025 Timify. All rights reserved.</p>
+    </footer>
+    
+
+    <script>
+    document.getElementById("signInForm").addEventListener("submit", function(event) {
+        event.preventDefault();  // Prevent default form submission
+
+        const fullName = document.getElementById("fullName").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        fetch('http://localhost:3006/sign-in', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json', // Ensure JSON format
+            },
+            body: JSON.stringify({ fullName, email, password }) // Include fullName
+        })
+        .then(response => response.json()) 
+        .then(data => {
+            const messageDiv = document.getElementById("message"); // Message container
+
+            if (data.message === "Sign-in successful!") {
+                messageDiv.style.color = "green";
+                messageDiv.innerText = "Login successful! Redirecting...";
+                setTimeout(() => {
+                    window.location.href = "index.html"; // Redirect after success
+                }, 2000);
+            } else {
+                messageDiv.style.color = "red";
+                messageDiv.innerText = data.message; // Show error message
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById("message").innerText = "An error occurred. Please try again.";
+        });
+    });
+
+
+  </script>
+
+</body>
+</html>
